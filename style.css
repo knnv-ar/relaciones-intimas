@@ -59,6 +59,11 @@ html:not(.dark) .slide-logo {
   line-height: 1.4;
 }
 
+.authors {
+  font-size: 0.9rem;   /* ← acá controlás el tamaño de todo el bloque */
+  line-height: 1.4;
+}
+
 .credits p,
 .credits h5 {
   margin: 0 0 0.15em !important;

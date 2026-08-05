@@ -6,7 +6,13 @@ transition: grid-nav
 layout: statement
 ---
 
-### Luciana Estévez
+<div class="authors">
+
+Ezequiel Abregú / Pedro Antony/ Federico Barabino / Mirna Barreiro / Alan Bray / María Eugenia Cappellari / Luciana Estévez / Laura Figueiras / Ayelén Guarino / Mauricio Gutiérrez / Euge Carla Jerez Ferrante / Julieta Koop / Raúl Federico Lacabanne / María Agustina Mirás / Juan Ramos / Carla Rímola / Natalia Monserrat Rodríguez / Santiago Tula / Sebastián Zavatarelli (autores)
+
+</div>
+
+### Luciana Estévez y Raúl Federico Lacabanne (coords.)
 
 # Relaciones íntimas
 
