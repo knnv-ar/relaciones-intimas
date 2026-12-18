@@ -77,3 +77,10 @@ html:not(.dark) .slide-logo {
 .credits .gap {
   margin-top: 0.6em;  /* ← ajustá este valor a gusto */
 }
+/* ─── Ocultar la barra de controles de Slidev ─────────────
+   Es la barra que aparece abajo a la izquierda al pasar el mouse
+   (y que en celulares en vertical queda siempre visible).
+   La navegación se hace con flechas, swipe y la grilla de puntos. */
+#page-root .slidev-slide-container > div > nav {
+  display: none !important;
+}

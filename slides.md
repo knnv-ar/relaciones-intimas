@@ -3,6 +3,8 @@ title: Relaciones Íntimas
 theme: default
 colorSchema: dark
 transition: grid-nav
+# Sin menú contextual propio de Slidev (clic derecho)
+contextMenu: false
 layout: statement
 image: /img/slide-01.webp
 ---

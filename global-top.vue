@@ -160,8 +160,28 @@ const onTouchEnd = (e) => {
   }
 }
 
+// ─── Pantalla completa en la primera interacción ─────────
+// Los navegadores no permiten abrir pantalla completa sin un gesto del
+// lector, así que se activa con el primer clic, toque o tecla.
+// Solo ocurre una vez: si el lector sale con Esc, se respeta su decisión.
+// (En iPhone Safari no existe esta API para páginas web; ahí no hace nada.)
+const FS_EVENTS = ['mousedown', 'touchend', 'keydown']
+
+const removeFullscreenListeners = () => {
+  FS_EVENTS.forEach(ev => window.removeEventListener(ev, enterFullscreenOnce, true))
+}
+
+const enterFullscreenOnce = (e) => {
+  if (e.type === 'keydown' && ['Escape', 'F11'].includes(e.key)) return
+  removeFullscreenListeners()
+  const el = document.body
+  if (document.fullscreenElement || !el.requestFullscreen) return
+  el.requestFullscreen().catch(() => {})
+}
+
 // ─── Lifecycle ───────────────────────────────────────────
 onMounted(() => {
+  FS_EVENTS.forEach(ev => window.addEventListener(ev, enterFullscreenOnce, true))
   window.addEventListener('keydown',    onKey,        true)
   window.addEventListener('touchstart', onTouchStart, { passive: true })
   window.addEventListener('touchmove',  onTouchMove,  { passive: true })
@@ -170,6 +190,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   clearTimeout(navDirTimer)
+  removeFullscreenListeners()
   window.removeEventListener('keydown',    onKey,        true)
   window.removeEventListener('touchstart', onTouchStart)
   window.removeEventListener('touchmove',  onTouchMove)
