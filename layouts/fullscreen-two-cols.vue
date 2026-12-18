@@ -47,12 +47,7 @@ const fullImageUrl = computed(() => {
 .overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.88) 0%,
-    rgba(0, 0, 0, 0.35) 50%,
-    rgba(0, 0, 0, 0.10) 100%
-  );
+  background: rgba(0, 0, 0, 0.10); /* oscurecido uniforme del 10 % */
 }
 
 .cols-wrapper {

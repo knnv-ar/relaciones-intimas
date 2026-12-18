@@ -4,6 +4,7 @@ theme: default
 colorSchema: dark
 transition: grid-nav
 layout: statement
+image: /img/slide-01.webp
 ---
 
 <div class="authors">
@@ -22,6 +23,7 @@ Ezequiel Abregú / Pedro Antony/ Federico Barabino / Mirna Barreiro / Alan Bray 
 
 ---
 layout: fullscreen-two-cols
+image: /img/slide-02.webp
 ---
 
 ::left::
@@ -76,6 +78,7 @@ No se permite la reproducción total o parcial de este libro, en cualquier forma
 
 ---
 layout: fullscreen-two-cols
+image: /img/slide-03.webp
 ---
 
 ::left::
@@ -172,6 +175,7 @@ _Secretaria de Extensión Cultural y Bienestar Estudiantil_
 
 ---
 layout: fullscreen-two-cols
+image: /img/slide-04.webp
 ---
 
 ::left::
@@ -189,7 +193,7 @@ layout: fullscreen-two-cols
 
 ---
 layout: fullscreen-card
-image: /img/slide-01.jpg
+image: /img/slide-05.webp
 ---
 
 # 01 · Primer encuentro
@@ -200,7 +204,7 @@ El silencio tiene su propia gramática.
 
 ---
 layout: fullscreen-card
-image: /img/slide-02.jpg
+image: /img/slide-06.webp
 ---
 
 # 02 · La distancia
@@ -211,7 +215,7 @@ Todo lo que no se dice ocupa espacio.
 
 ---
 layout: fullscreen-card
-image: /img/slide-03.jpg
+image: /img/slide-07.webp
 ---
 
 # 03 · Memoria del tacto
@@ -222,7 +226,7 @@ El cuerpo recuerda antes que la mente.
 
 ---
 layout: fullscreen-card
-image: /img/slide-04.jpg
+image: /img/slide-08.webp
 ---
 
 # 04 · Umbral
@@ -233,7 +237,7 @@ Entre quedarse e irse hay un instante.
 
 ---
 layout: fullscreen-card
-image: /img/slide-05.jpg
+image: /img/slide-09.webp
 ---
 
 # 05 · Lo que permanece
@@ -244,7 +248,7 @@ Algunas despedidas duran años.
 
 ---
 layout: fullscreen-card
-image: /img/slide-06.jpg
+image: /img/slide-10.webp
 ---
 
 # 06 · Reencuentro
@@ -255,6 +259,7 @@ Volver no es lo mismo que regresar.
 
 ---
 layout: fullscreen-card
+image: /img/slide-11.webp
 ---
 
 # 11 · Próximamente
@@ -263,6 +268,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-12.webp
 ---
 
 # 12 · Próximamente
@@ -271,6 +277,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-13.webp
 ---
 
 # 13 · Próximamente
@@ -279,6 +286,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-14.webp
 ---
 
 # 14 · Próximamente
@@ -287,6 +295,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-15.webp
 ---
 
 # 15 · Próximamente
@@ -295,6 +304,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-16.webp
 ---
 
 # 16 · Próximamente
@@ -303,6 +313,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-17.webp
 ---
 
 # 17 · Próximamente
@@ -311,6 +322,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-18.webp
 ---
 
 # 18 · Próximamente
@@ -319,6 +331,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-19.webp
 ---
 
 # 19 · Próximamente
@@ -327,6 +340,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-20.webp
 ---
 
 # 20 · Próximamente
@@ -335,6 +349,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-21.webp
 ---
 
 # 21 · Próximamente
@@ -343,6 +358,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-22.webp
 ---
 
 # 22 · Próximamente
@@ -351,6 +367,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-23.webp
 ---
 
 # 23 · Próximamente
@@ -359,6 +376,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-24.webp
 ---
 
 # 24 · Próximamente
@@ -367,6 +385,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-25.webp
 ---
 
 # 25 · Próximamente
@@ -375,6 +394,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-26.webp
 ---
 
 # 26 · Próximamente
@@ -383,6 +403,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-27.webp
 ---
 
 # 27 · Próximamente
@@ -391,6 +412,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-28.webp
 ---
 
 # 28 · Próximamente
@@ -399,6 +421,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-29.webp
 ---
 
 # 29 · Próximamente
@@ -407,6 +430,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-30.webp
 ---
 
 # 30 · Próximamente
@@ -415,6 +439,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-31.webp
 ---
 
 # 31 · Próximamente
@@ -423,6 +448,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-32.webp
 ---
 
 # 32 · Próximamente
@@ -431,6 +457,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-33.webp
 ---
 
 # 33 · Próximamente
@@ -439,6 +466,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-34.webp
 ---
 
 # 34 · Próximamente
@@ -447,6 +475,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-35.webp
 ---
 
 # 35 · Próximamente
@@ -455,6 +484,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-36.webp
 ---
 
 # 36 · Próximamente
@@ -463,6 +493,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-37.webp
 ---
 
 # 37 · Próximamente
@@ -471,6 +502,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-38.webp
 ---
 
 # 38 · Próximamente
@@ -479,6 +511,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-39.webp
 ---
 
 # 39 · Próximamente
@@ -487,6 +520,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-40.webp
 ---
 
 # 40 · Próximamente
@@ -495,6 +529,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-41.webp
 ---
 
 # 41 · Próximamente
@@ -503,6 +538,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-42.webp
 ---
 
 # 42 · Próximamente
@@ -511,6 +547,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-43.webp
 ---
 
 # 43 · Próximamente
@@ -519,6 +556,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-44.webp
 ---
 
 # 44 · Próximamente
@@ -527,6 +565,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-45.webp
 ---
 
 # 45 · Próximamente
@@ -535,6 +574,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-46.webp
 ---
 
 # 46 · Próximamente
@@ -543,6 +583,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-47.webp
 ---
 
 # 47 · Próximamente
@@ -551,6 +592,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-48.webp
 ---
 
 # 48 · Próximamente
@@ -559,6 +601,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-49.webp
 ---
 
 # 49 · Próximamente
@@ -567,6 +610,7 @@ El contenido de esta slide se encuentra en desarrollo.
 
 ---
 layout: fullscreen-card
+image: /img/slide-50.webp
 ---
 
 # 50 · Próximamente
