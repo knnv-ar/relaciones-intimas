@@ -7,7 +7,9 @@
   El atributo data-nav-dir en <body> indica la dirección del viaje.
 */
 
-/* Las dos slides (saliente y entrante) se posicionan absolutas durante la transición */
+/* Las dos slides (saliente y entrante) se posicionan absolutas durante la transición.
+   Solo se desplazan: sin cambio de opacidad, para que el fondo negro no
+   oscurezca las imágenes mientras se mueven. */
 .grid-nav-enter-active,
 .grid-nav-leave-active {
   transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
@@ -18,20 +20,20 @@
 }
 
 /* ── Derecha: nueva slide entra desde la derecha, vieja sale hacia la izquierda ── */
-body[data-nav-dir="right"] .grid-nav-enter-from { transform: translateX(100%);  opacity: 0.6; }
-body[data-nav-dir="right"] .grid-nav-leave-to   { transform: translateX(-100%); opacity: 0.6; }
+body[data-nav-dir="right"] .grid-nav-enter-from { transform: translateX(100%);  }
+body[data-nav-dir="right"] .grid-nav-leave-to   { transform: translateX(-100%); }
 
 /* ── Izquierda: nueva slide entra desde la izquierda ── */
-body[data-nav-dir="left"]  .grid-nav-enter-from { transform: translateX(-100%); opacity: 0.6; }
-body[data-nav-dir="left"]  .grid-nav-leave-to   { transform: translateX(100%);  opacity: 0.6; }
+body[data-nav-dir="left"]  .grid-nav-enter-from { transform: translateX(-100%); }
+body[data-nav-dir="left"]  .grid-nav-leave-to   { transform: translateX(100%);  }
 
 /* ── Abajo: nueva slide entra desde abajo ── */
-body[data-nav-dir="down"]  .grid-nav-enter-from { transform: translateY(100%);  opacity: 0.6; }
-body[data-nav-dir="down"]  .grid-nav-leave-to   { transform: translateY(-100%); opacity: 0.6; }
+body[data-nav-dir="down"]  .grid-nav-enter-from { transform: translateY(100%);  }
+body[data-nav-dir="down"]  .grid-nav-leave-to   { transform: translateY(-100%); }
 
 /* ── Arriba: nueva slide entra desde arriba ── */
-body[data-nav-dir="up"]    .grid-nav-enter-from { transform: translateY(-100%); opacity: 0.6; }
-body[data-nav-dir="up"]    .grid-nav-leave-to   { transform: translateY(100%);  opacity: 0.6; }
+body[data-nav-dir="up"]    .grid-nav-enter-from { transform: translateY(-100%); }
+body[data-nav-dir="up"]    .grid-nav-leave-to   { transform: translateY(100%);  }
 
 /* Estado neutro (sin data-nav-dir): fade simple como fallback */
 body:not([data-nav-dir]) .grid-nav-enter-from,
