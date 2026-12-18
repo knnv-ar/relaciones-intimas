@@ -1,4 +1,4 @@
-# Relaciones Íntimas — Libro Vivo
+# Relaciones Íntimas — Libro vivo
 
 [![Node.js](https://img.shields.io/badge/Node.js-v20%2B-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Slidev](https://img.shields.io/badge/Slidev-v52.14-5d55fa?style=for-the-badge&logo=slides&logoColor=white)](https://sli.dev/)
