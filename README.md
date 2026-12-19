@@ -101,6 +101,8 @@ manifest.webmanifest  datos para instalarlo como app (nombre, ícono, horizontal
 vendor/           marked (Markdown → HTML), solo para construir
 index.html        GENERADO: no editar a mano
 .github/workflows/deploy.yml  publicación automática en GitHub Pages
+AGENTS.md         instrucciones para agentes de código (Antigravity, Claude Code…)
+CLAUDE.md         remite a AGENTS.md
 ```
 
 ## Decisiones de diseño
