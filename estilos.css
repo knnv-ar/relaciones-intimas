@@ -1,0 +1,452 @@
+/* ─────────────────────────────────────────────────────────────
+   Relaciones íntimas · libro-mapa
+   Un solo mapa de pantallas 16:9 (1920×1080) y una "cámara" que se
+   desplaza sobre él. Las imágenes forman un mapa continuo: cada
+   pantalla es un fragmento, así que se ven siempre en 16:9 y cubren
+   la pantalla (en un celular vertical se ve la parte central).
+   El texto va en una "ventana" del tamaño exacto de la pantalla del
+   lector, así que siempre es legible y se adapta.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --fondo: #0f0f0f;                 /* #111 oscurecido un 10 % */
+  --oscurecido: 0.9;                /* brillo de las imágenes: 0.9 = oscurecido uniforme del 10 % */
+  --duracion: 0.6s;                 /* duración del desplazamiento de una pantalla */
+  --curva: cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  /* Tamaño de la pantalla del lector */
+  --vw: 100vw;
+  --vh: 100vh;
+  /* Tamaño de una pantalla del mapa: 16:9 que cubre toda la pantalla */
+  --tw: max(var(--vw), calc(var(--vh) * 16 / 9));
+  --th: calc(var(--tw) * 9 / 16);
+  /* 1 % del ancho de un 16:9 que entra en la pantalla: la unidad de la tipografía.
+     En 1920×1080, 1u = 19,2 px. */
+  --u: min(1vw, calc(var(--vh) * 16 / 900));
+
+  --pad-x: max(1.25rem, calc(3.5 * var(--u)));
+  --pad-y: max(1.25rem, calc(3 * var(--u)));
+  --reserva: 0px;                   /* espacio libre abajo para la grilla de posición */
+
+  --tipografia: "Avenir Next", "Nunito Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --tipografia-ficha: "Linux Libertine", "Libertinus Serif", Georgia, "Times New Roman", serif;
+}
+@supports (height: 100dvh) {
+  :root { --vh: 100dvh; --u: min(1vw, calc(100dvh * 16 / 900)); }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;        /* sin "tirar para recargar" en el celular */
+  background: var(--fondo);
+  color: #fff;
+  font-family: var(--tipografia);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ─── Visor y mapa ──────────────────────────────────────────── */
+#visor {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  overflow: hidden;
+  background: var(--fondo);
+}
+@supports (overflow: clip) { #visor { overflow: clip; } }
+
+#mapa {
+  position: absolute;
+  left: 0;
+  top: 0;
+  --cam-f: 0;
+  --cam-c: 0;
+  --dx: 0px;
+  --dy: 0px;
+  transform: translate3d(
+    calc((var(--vw) - var(--tw)) / 2 - var(--cam-c) * var(--tw) + var(--dx)),
+    calc((var(--vh) - var(--th)) / 2 - var(--cam-f) * var(--th) + var(--dy)),
+    0);
+  transition: transform var(--duracion) var(--curva);
+  will-change: transform;
+}
+#mapa.sin-transicion { transition: none; }
+
+.celda {
+  position: absolute;
+  left: calc(var(--c) * var(--tw));
+  top: calc(var(--f) * var(--th));
+  width: var(--tw);
+  height: var(--th);
+  content-visibility: auto;         /* las pantallas lejanas no se dibujan */
+  contain-intrinsic-size: var(--tw) var(--th);
+}
+
+.fondo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  /* 1 px de más para que no aparezcan líneas finas entre fragmentos */
+  width: calc(100% + 1px);
+  height: calc(100% + 1px);
+  display: block;
+  object-fit: cover;
+  filter: brightness(var(--oscurecido));
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* La parte de la pantalla que efectivamente ve el lector */
+.ventana {
+  position: absolute;
+  left: calc((var(--tw) - var(--vw)) / 2);
+  top: calc((var(--th) - var(--vh)) / 2);
+  width: var(--vw);
+  height: var(--vh);
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: none;               /* los gestos los maneja libro.js… */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+.ventana.desborda { touch-action: pan-y; }  /* …salvo el scroll vertical si el texto no entra */
+
+.contenido {
+  position: relative;
+  width: 100%;
+  padding:
+    calc(var(--pad-y) + env(safe-area-inset-top, 0px))
+    calc(var(--pad-x) + env(safe-area-inset-right, 0px))
+    calc(var(--pad-y) + var(--reserva) + env(safe-area-inset-bottom, 0px))
+    calc(var(--pad-x) + env(safe-area-inset-left, 0px));
+}
+
+/* ─── Tipografía general ────────────────────────────────────── */
+.contenido h1,
+.contenido h2,
+.contenido h3 { color: #fff; margin: 0 0 0.4em; line-height: 1.1; }
+.contenido h1 { font-size: calc(var(--escala, 1) * max(1.9rem, calc(4.6 * var(--u)))); font-weight: 700; }
+.contenido h2 { font-size: calc(var(--escala, 1) * max(1.35rem, calc(3 * var(--u)))); font-weight: 400; }
+.contenido h3 { font-size: calc(var(--escala, 1) * max(1.05rem, calc(2.05 * var(--u)))); font-weight: 600; }
+.contenido p,
+.contenido li {
+  font-size: calc(var(--escala, 1) * max(1.05rem, calc(2.05 * var(--u))));
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0 0 0.9em;
+}
+.contenido a { color: inherit; text-underline-offset: 0.2em; }
+.contenido img { max-width: 100%; height: auto; }
+
+/* ─── Plantilla: tarjeta (texto abajo a la izquierda) ───────── */
+.plantilla-tarjeta .contenido { margin-top: auto; }
+/* Panel translúcido detrás del texto, para que se lea también sobre papeles
+   blancos. Para quitarlo: --panel: transparent; y --panel-desenfoque: 0px; */
+.plantilla-tarjeta .panel {
+  --panel: rgba(0, 0, 0, 0.45);
+  --panel-desenfoque: 6px;
+  width: fit-content;
+  max-width: min(100%, 70em);
+  padding: max(1rem, calc(1.6 * var(--u))) max(1.1rem, calc(2 * var(--u)));
+  margin-left: calc(-1 * max(1.1rem, calc(2 * var(--u))) * 0.5);
+  background: var(--panel);
+  -webkit-backdrop-filter: blur(var(--panel-desenfoque));
+  backdrop-filter: blur(var(--panel-desenfoque));
+  border-radius: 14px;
+}
+.plantilla-tarjeta .panel > :last-child { margin-bottom: 0; }
+.plantilla-tarjeta h1 { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9); }
+.plantilla-tarjeta p  { text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8); margin-bottom: 1.4em; }
+
+/* ─── Plantilla: portada (centrada) ─────────────────────────── */
+.plantilla-portada .contenido { margin: auto 0; text-align: center; }
+.plantilla-portada h1 { font-size: calc(var(--escala, 1) * max(2.4rem, calc(6.1 * var(--u)))); }
+.plantilla-portada h2 { margin-bottom: 1.2em; }
+.plantilla-portada h3 { font-weight: 400; margin: 1.6em 0 0.6em; }
+.plantilla-portada .autores p {
+  font-size: calc(var(--escala, 1) * max(0.85rem, calc(1.47 * var(--u))));
+  line-height: 1.4;
+  max-width: 70em;
+  margin: 0 auto;
+}
+.plantilla-portada .logo {
+  display: block;
+  width: calc(var(--escala, 1) * max(14rem, calc(50 * var(--u))));
+  max-width: 100%;
+  margin: 2em auto 0;
+}
+
+/* ─── Plantilla: columnas ───────────────────────────────────── */
+.plantilla-columnas .contenido {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(2 * var(--u)) max(1.5rem, calc(2.5 * var(--u)));
+  align-content: start;
+  padding-top: calc(var(--pad-y) * 0.7 + env(safe-area-inset-top, 0px));
+}
+.plantilla-columnas .columna { min-width: 0; }
+/* La grilla de posición solo tapa la esquina inferior derecha: la reserva va
+   en la última columna, no en todo el ancho */
+.plantilla-columnas .contenido { padding-bottom: calc(var(--pad-y) + env(safe-area-inset-bottom, 0px)); }
+.plantilla-columnas .columna:last-child { padding-bottom: var(--reserva); }
+
+/* Créditos: bloque de texto chico */
+.creditos p,
+.creditos li {
+  font-size: calc(var(--escala, 1) * max(0.85rem, calc(1.47 * var(--u))));
+  line-height: 1.35;
+  margin: 0 0 0.7em;
+  color: #fff;
+}
+
+/* Ficha catalográfica */
+.ficha {
+  font-family: var(--tipografia-ficha);
+  border: 1.5px solid currentColor;
+  padding: 0.8em 1.1em;
+  margin-bottom: 1.1em;
+}
+.ficha p {
+  font-family: inherit;
+  font-size: calc(var(--escala, 1) * max(0.8rem, calc(1.3 * var(--u))));
+  line-height: 1.45;
+  margin: 0;
+  color: #fff;
+}
+.ficha .ficha-sangria { text-indent: 2.4em; }
+.ficha .ficha-bloque  { padding-left: 2.4em; }
+.ficha .ficha-espacio { margin-top: 0.6em; }
+
+/* Índice automático */
+.indice { list-style: none; padding: 0; margin: 0; }
+.indice a { text-decoration-style: dotted; }
+.indice a:hover { text-decoration-style: solid; }
+
+/* ─── Reproductor de audio ──────────────────────────────────── */
+.reproductor {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: calc(var(--escala, 1) * max(0.85rem, calc(1.2 * var(--u))));
+  color: #fff;
+  touch-action: manipulation;
+}
+.reproductor button {
+  background: none;
+  border: 0;
+  color: #fff;
+  font: inherit;
+  font-size: 1.15em;
+  line-height: 1;
+  padding: 4px;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.reproductor button:hover { transform: scale(1.2); }
+.reproductor .rep-boton { font-size: 1.35em; min-width: 1.4em; }
+.rep-barra {
+  position: relative;
+  width: max(110px, calc(9 * var(--u)));
+  height: 18px;                      /* zona táctil */
+  cursor: pointer;
+}
+.rep-barra::before,
+.rep-progreso {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  height: 4px;
+  border-radius: 2px;
+}
+.rep-barra::before { right: 0; background: rgba(255, 255, 255, 0.3); }
+.rep-progreso { width: 0; background: #fff; }
+.rep-tiempo { font-size: 0.85em; opacity: 0.8; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* ─── Grilla de posición (abajo a la derecha) ───────────────── */
+#posicion {
+  position: fixed;
+  right: calc(20px + env(safe-area-inset-right, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(var(--columnas, 10), auto);
+  gap: 6px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+#posicion button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+#posicion button:disabled { opacity: 0.25; cursor: default; }
+#posicion button:not(:disabled):hover { background: rgba(255, 255, 255, 0.5); transform: scale(1.2); }
+#posicion button[aria-current="true"] {
+  background: #fff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+  transform: scale(1.3);
+}
+
+/* ─── Flechas en los bordes (solo con mouse) ────────────────── */
+.flecha {
+  position: fixed;
+  z-index: 9;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  opacity: 0.45;
+  transition: opacity 0.2s, background 0.2s;
+}
+.flecha:hover, .flecha:focus-visible { opacity: 1; background: rgba(0, 0, 0, 0.5); }
+.flecha[hidden] { display: none; }
+.flecha::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border: solid #fff;
+  border-width: 2px 2px 0 0;
+}
+.flecha[data-dir="arriba"]    { top: 12px;    left: calc(50% - 22px); }
+.flecha[data-dir="abajo"]     { bottom: 12px; left: calc(50% - 22px); }
+.flecha[data-dir="izquierda"] { left: 12px;   top: calc(50% - 22px); }
+.flecha[data-dir="derecha"]   { right: 12px;  top: calc(50% - 22px); }
+.flecha[data-dir="arriba"]::before    { transform: translate(-50%, -25%) rotate(-45deg); }
+.flecha[data-dir="abajo"]::before     { transform: translate(-50%, -75%) rotate(135deg); }
+.flecha[data-dir="izquierda"]::before { transform: translate(-25%, -50%) rotate(-135deg); }
+.flecha[data-dir="derecha"]::before   { transform: translate(-75%, -50%) rotate(45deg); }
+
+@media (hover: none) and (pointer: coarse) {
+  .flechas { display: none; }        /* en pantallas táctiles se navega deslizando */
+}
+
+/* ─── Pantallas chicas ──────────────────────────────────────── */
+@media (max-width: 760px), (max-height: 500px) {
+  :root {
+    --reserva: 4.25rem;              /* que la grilla de posición no tape el texto */
+    --pad-y: 1rem;
+  }
+  #posicion { gap: 4px; padding: 7px; right: calc(10px + env(safe-area-inset-right, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  #posicion button { width: 7px; height: 7px; }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .plantilla-columnas .contenido { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duracion: 0.2s; }
+}
+
+/* ─── Aviso para girar el dispositivo ───────────────────────
+   Aparece solo en pantallas táctiles (celular, tablet) en vertical,
+   y vuelve cada vez que se pone en vertical. */
+#girar {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem 2rem calc(2rem + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  color: #fff;
+  background: rgba(10, 10, 10, 0.82);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: girar-aparecer 0.35s ease both;
+}
+@media (hover: none) and (pointer: coarse) and (orientation: portrait) {
+  #girar { display: flex; }
+}
+.girar-dibujo { width: 9rem; height: 9rem; margin-bottom: 0.5rem; }
+.girar-celular {
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+  animation: girar-celular 3.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+.girar-flecha { animation: girar-flecha 3.2s ease infinite; }
+.girar-titulo { font-size: 1.4rem; font-weight: 700; margin: 0; }
+.girar-texto  { font-size: 1rem; line-height: 1.5; margin: 0; max-width: 22rem; color: rgba(255, 255, 255, 0.8); }
+@keyframes girar-celular {
+  0%, 18%   { transform: rotate(0deg); }
+  45%, 78%  { transform: rotate(90deg); }
+  100%      { transform: rotate(0deg); }
+}
+@keyframes girar-flecha {
+  0%, 10%   { opacity: 0; }
+  20%, 45%  { opacity: 1; }
+  60%, 100% { opacity: 0; }
+}
+@keyframes girar-aparecer { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  #girar, .girar-celular, .girar-flecha { animation: none; }
+  .girar-celular { transform: rotate(90deg); }
+}
+
+/* ─── Sugerencia "Agregar a inicio" (iPhone y iPad) ─────────── */
+#sugerencia-inicio {
+  position: fixed;
+  z-index: 20;
+  left: calc(12px + env(safe-area-inset-left, 0px));
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  max-width: min(26rem, calc(100vw - 24px));
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.5rem 0.55rem 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  animation: girar-aparecer 0.35s ease both;
+}
+#sugerencia-inicio[hidden] { display: none; }
+#sugerencia-inicio p { margin: 0; }
+.icono-compartir { width: 1.15em; height: 1.15em; vertical-align: -0.2em; margin: 0 0.1em; }
+#sugerencia-cerrar {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: #fff;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
