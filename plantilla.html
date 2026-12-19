@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>Relaciones íntimas · Reflexiones artísticas sobre el campo vincular</title>
+<meta name="description" content="Libro-mapa digital del Departamento de Artes Dramáticas (UNA).">
+<link rel="stylesheet" href="estilos.css">
+
+<!-- Para abrirse como app a pantalla completa al agregarlo a la pantalla de inicio -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="img/iconos/favicon-48.png">
+<link rel="apple-touch-icon" href="img/iconos/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Relaciones íntimas">
+<!--
+  ¡No editar este archivo a mano! index.html se genera con:  node construir.mjs
+  Editá plantilla.html, estilos.css, libro.js o los Markdown de contenido/.
+-->
+</head>
+<body>
+
+<main id="visor" aria-roledescription="mapa">
+  <div id="mapa" data-filas="{{FILAS}}" data-columnas="{{COLUMNAS}}" data-inicio="{{INICIO}}">
+<!-- CELDAS -->
+  </div>
+</main>
+
+<nav class="flechas" aria-label="Moverse por el mapa">
+  <button type="button" class="flecha" data-dir="arriba"    aria-label="Ir arriba"></button>
+  <button type="button" class="flecha" data-dir="abajo"     aria-label="Ir abajo"></button>
+  <button type="button" class="flecha" data-dir="izquierda" aria-label="Ir a la izquierda"></button>
+  <button type="button" class="flecha" data-dir="derecha"   aria-label="Ir a la derecha"></button>
+</nav>
+
+<nav id="posicion" aria-label="Posición en el mapa"></nav>
+
+<!-- Aviso para girar el dispositivo: solo en pantallas táctiles en vertical -->
+<div id="girar" role="dialog" aria-modal="true" aria-labelledby="girar-titulo" aria-describedby="girar-texto">
+  <svg class="girar-dibujo" viewBox="0 0 120 120" aria-hidden="true">
+    <path class="girar-flecha" d="M 92 30 A 44 44 0 0 1 104 62" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <path class="girar-flecha" d="M 98 58 L 104 64 L 109 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="girar-celular">
+      <rect x="42" y="22" width="36" height="76" rx="7" fill="none" stroke="currentColor" stroke-width="3"/>
+      <rect x="47" y="31" width="26" height="54" rx="2" fill="currentColor" opacity="0.18"/>
+      <line x1="56" y1="91.5" x2="64" y2="91.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </svg>
+  <p id="girar-titulo" class="girar-titulo">Girá el dispositivo</p>
+  <p id="girar-texto" class="girar-texto">Este libro es un mapa que se recorre en horizontal.<br>Si la pantalla no gira, revisá que no esté activado el bloqueo de rotación.</p>
+</div>
+
+<!-- Sugerencia para iPhone y iPad: agregar a la pantalla de inicio -->
+<aside id="sugerencia-inicio" role="note" hidden>
+  <p>Para leerlo a pantalla completa, tocá
+    <svg class="icono-compartir" viewBox="0 0 24 24" aria-label="Compartir" role="img"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M7 11H5.5A1.5 1.5 0 0 0 4 12.5v7A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    y luego <strong>Agregar a inicio</strong>.</p>
+  <button type="button" id="sugerencia-cerrar" aria-label="Cerrar">×</button>
+</aside>
+
+<script src="libro.js"></script>
+</body>
+</html>

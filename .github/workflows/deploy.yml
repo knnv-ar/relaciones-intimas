@@ -19,16 +19,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
 
-      - name: Install dependencies
-        run: npm ci
+      # Arma index.html a partir de contenido/*.md (sin dependencias que instalar)
+      - name: Construir
+        run: node construir.mjs
 
-      - name: Build
-        run: npm run build
+      # Solo se publica lo que necesita el navegador
+      - name: Preparar el sitio
+        run: |
+          mkdir _sitio
+          cp -r index.html estilos.css libro.js manifest.webmanifest img audio _sitio/
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
+          publish_dir: ./_sitio

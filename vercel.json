@@ -1,7 +1,4 @@
 {
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ],
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "buildCommand": "node construir.mjs && mkdir -p _sitio && cp -r index.html estilos.css libro.js manifest.webmanifest img audio _sitio/",
+  "outputDirectory": "_sitio"
 }

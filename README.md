@@ -1,130 +1,136 @@
-# Relaciones Íntimas — Libro vivo
+# Relaciones íntimas — libro-mapa
 
-[![Node.js](https://img.shields.io/badge/Node.js-v20%2B-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
-[![Slidev](https://img.shields.io/badge/Slidev-v52.14-5d55fa?style=for-the-badge&logo=slides&logoColor=white)](https://sli.dev/)
-[![Vue.js](https://img.shields.io/badge/Vue.js-v3.5-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white)](https://vuejs.org/)
-[![Deploy Status](https://img.shields.io/github/actions/workflow/status/knnv-ar/relaciones-intimas/deploy.yml?branch=main&style=for-the-badge&label=GitHub%20Pages)](https://knnv-ar.github.io/relaciones-intimas/)
+[![GitHub Pages](https://img.shields.io/github/actions/workflow/status/knnv-ar/relaciones-intimas/deploy.yml?branch=main&style=for-the-badge&label=GitHub%20Pages)](https://knnv-ar.github.io/relaciones-intimas/)
 [![UNA](https://img.shields.io/badge/UNA-Artes%20Dram%C3%A1ticas-730029?style=for-the-badge)](https://dramaticas.una.edu.ar)
 
-> **Reflexiones artísticas sobre el campo vincular**  
-> Publicación digital interactiva, multimedia y libro vivo de los proyectos de investigación del **Departamento de Artes Dramáticas** de la **Universidad Nacional de las Artes (UNA)**.
+> **Reflexiones artísticas sobre el campo vincular**
+> Publicación digital del **Departamento de Artes Dramáticas** de la **Universidad Nacional de las Artes (UNA)**.
+
+👉 **[Leer el libro en línea](https://knnv-ar.github.io/relaciones-intimas/)**
+
+Un libro que se lee como un mapa: el lector lo recorre en cuatro direcciones, se detiene
+donde quiere, lee los textos y escucha los audios que le interesen. Hecho con HTML, CSS y
+JavaScript, sin frameworks.
 
 ---
 
-## 📋 Índice
+El libro es un solo mapa de **10 × 5 pantallas** (cada una 1920 × 1080) y una "cámara" que se
+desplaza sobre él. Sin frameworks: HTML, CSS y JavaScript (unos 12 KB comprimidos).
 
-- [Acerca del Proyecto](#-acerca-del-proyecto)
-- [Características Principales](#-características-principales)
-- [Demostración y Vista Previa](#-demostración-y-vista-previa)
-- [Requisitos e Instalación](#-requisitos-e-instalación)
-- [Comandos Disponibles](#-comandos-disponibles)
-- [Estructura del Proyecto](#-estructura-del-proyecto)
-- [Arquitectura Técnica](#-arquitectura-técnica)
-- [Créditos e Institución](#-créditos-e-institución)
-- [Despliegue](#-despliegue)
-- [Licencia](#-licencia)
+## Abrirlo
 
----
+**En la compu, sin instalar nada:** doble clic en `index.html`.
 
-## 📖 Acerca del Proyecto
+**En la compu y en el celular (recomendado):**
 
-**Relaciones íntimas** es un *libro vivo* que reúne ensayos, reflexiones artísticas y exploraciones del campo vincular desarrollados en el ámbito de investigación del Departamento de Artes Dramáticas (UNA). 
-
-A diferencia de una publicación estática tradicional, este libro combina texto, imagen, voz y navegación espacial bidimensional para ofrecer una experiencia estética e inmersiva a través de la web.
-
----
-
-## ✨ Características Principales
-
-- 🧭 **Navegación Matricial 2D:** Exploración espacial de diapositivas dispuestas en una grilla bidimensional de 10 columnas. Soporta control por teclado (flechas direccionales) y gestos táctiles (*swipe* en dispositivos móviles).
-- 🎨 **Transiciones Direccionales:** Efectos visuales de deslizamiento adaptativos (`right`, `left`, `up`, `down`) sincronizados dinámicamente según la dirección del desplazamiento.
-- 🎧 **Audio Multimedia Interactivo:** Integración de reproductor de audio flotante (`AudioPlayer.vue`) potenciado por Howler.js con gestión de pausa automática al cambiar de slide.
-- 🎴 **Ficha Catalográfica CIP Dinámica:** Réplica fiel de la catalogación en fuente de biblioteca (`CatalogCard.vue`) con tipografía serif *Linux Libertine* y escalado adaptativo mediante `ResizeObserver`.
-- 📍 **Indicador Matriz de Puntos (Dot Grid):** Panel flotante en la esquina inferior derecha que muestra el mapa completo de la publicación y permite el salto directo a cualquier slide existente.
-- 📱 **Diseño Inmersivo y Responsivo:** Layouts de pantalla completa con gradientes oscuros y soporte para alta resolución.
-
----
-
-## 🖥️ Demostración y Vista Previa
-
-La versión publicada en línea se despliega automáticamente en GitHub Pages:
-
-👉 **[Ver el Libro Vivo en línea](https://knnv-ar.github.io/relaciones-intimas/)**
-
----
-
-## 🛠️ Requisitos e Instalación
-
-### Requisitos Previos
-
-- [Node.js](https://nodejs.org/) v20.0.0 o superior.
-- `npm` v10.0.0 o superior.
-
-### Pasos de Instalación
-
-1. **Clonar el repositorio:**
-   ```bash
-   git clone https://github.com/knnv-ar/relaciones-intimas.git
-   cd relaciones-intimas
-   ```
-
-2. **Instalar dependencias:**
-   ```bash
-   npm install
-   ```
-
-3. **Iniciar el servidor de desarrollo:**
-   ```bash
-   npm run dev
-   ```
-   Abre automáticamente tu navegador en `http://localhost:3030`.
-
----
-
-## 🚀 Comandos Disponibles
-
-| Comando | Descripción |
-| :--- | :--- |
-| `npm run dev` | Inicia el servidor de desarrollo interactivo de Slidev con HMR. |
-| `npm run build` | Compila la aplicación SPA para producción en el directorio `dist/`. |
-| `npm run preview` | Previsualiza localmente la compilación de producción generada en `dist/`. |
-| `npm run export` | Exporta la presentación a formatos estáticos (PDF / PNG). |
-
----
-
-## 📁 Estructura del Proyecto
-
-```text
-relaciones-intimas/
-├── .github/workflows/
-│   └── deploy.yml        # Workflow de GitHub Actions para despliegue automático
-├── components/
-│   ├── AudioPlayer.vue   # Reproductor de audio con Howler.js y auto-pause
-│   ├── CatalogCard.vue   # Ficha catalográfica CIP con ResizeObserver
-│   ├── Counter.vue       # Componente de prueba interactivo
-│   └── LogoSvg.vue       # Isologo vectorial de la UNA
-├── layouts/
-│   ├── fullscreen-card.vue   # Layout de pantalla completa con gradiente
-│   └── fullscreen-two-cols.vue # Layout de dos columnas para créditos y texto
-├── public/
-│   ├── audio/            # Archivos de audio mp3 por slide (slide-01 a 06)
-│   └── img/              # Imágenes de fondo e isologotipos
-├── global-top.vue        # Sistema global de navegación 2D, gestos y dot-grid
-├── slides.md             # Contenido principal y estructura del libro vivo
-├── style.css             # Estilos globales y animaciones de transición 2D
-├── netlify.toml          # Configuración para despliegues en Netlify
-├── vercel.json           # Configuración para despliegues en Vercel
-├── GEMINI.md             # Documentación técnica detallada y guía para IA
-└── package.json          # Archivo de configuración de scripts y dependencias
+```bash
+npm start        # o: node servir.mjs
 ```
 
+No hace falta `npm install`: no hay dependencias (el conversor de Markdown,
+[marked](https://marked.js.org), está incluido en `vendor/`).
+
+La consola muestra dos direcciones: `http://localhost:8080/` para la compu y
+`http://192.168.x.x:8080/` para el celular (tiene que estar en el mismo wifi).
+Si el celular no conecta, Windows suele preguntar si permite a Node en la red
+privada: hay que aceptar.
+
+Mientras `npm start` está corriendo, cada cambio que guardes en `contenido/`
+se reconstruye solo: alcanza con recargar la página.
+
+## Cómo se navega
+
+| | Desktop | Celular |
+|---|---|---|
+| Moverse | flechas del teclado, rueda o trackpad, flechas en los bordes | deslizar el dedo (el mapa lo sigue) |
+| Saltar | clic en la grilla de puntos | toque en la grilla de puntos |
+| Volver al inicio | tecla Inicio | — |
+
+En los bordes y esquinas del mapa solo se puede ir hacia donde hay pantallas
+(el mapa "resiste" si se intenta salir). Si el texto de una pantalla no entra,
+primero se desplaza el texto y recién en el borde se cambia de pantalla.
+
+Cada pantalla tiene su dirección: `index.html#f2-c5` es fila 2, columna 5.
+
+## Editar el contenido
+
+Cada pantalla es un archivo `contenido/fF-cC.md` (F = fila 1–5, C = columna 1–10):
+
+```markdown
+---
+plantilla: tarjeta
+audio: audio/slide-01.mp3
 ---
 
-## ⚙️ Arquitectura Técnica
+# 01 · Primer encuentro
 
-- **Framework de Presentación:** Built on top of [Slidev](https://sli.dev/), [Vue 3](https://vuejs.org/) y [Vite](https://vitejs.dev/).
-- **Gestión de Audio:** [Howler.js](https://howlerjs.com/) con soporte de rutas dinámicas mediante `import.meta.env.BASE_URL` para asegurar compatibilidad en entornos locales y subrutas de producción.
-- **Tipografía:** *Linux Libertine* (Google Fonts) para la Ficha CIP y tipografías sans-serif modernas para las diapositivas.
+El silencio tiene su propia gramática.
+```
+
+Opciones del encabezado:
+
+- `plantilla`: `tarjeta` (texto abajo a la izquierda, por defecto), `columnas`,
+  `portada` (centrada) o `libre`.
+- `imagen`: fondo de la pantalla. Si no se pone, usa `img/mapa/fF-cC.webp`.
+- `audio`: archivo de audio; aparece un reproductor.
+- `borrador: si` o `indice: no`: la pantalla no aparece en el índice.
+
+Marcas dentro del texto (son comentarios, no se ven en ningún visor de Markdown):
+
+- `<!-- columna -->` separa las columnas en la plantilla `columnas`.
+- `<!-- audio -->` ubica el reproductor (si no está, va al final).
+- `<!-- indice -->` inserta la lista de pantallas con título.
+
+Se puede escribir HTML dentro del Markdown (como la ficha catalográfica).
+Si falta el archivo de una posición, esa pantalla no existe y no se puede ir ahí.
+
+Para cambiar el tamaño del mapa: `FILAS` y `COLUMNAS` al principio de `construir.mjs`.
+
+## Archivos
+
+```
+contenido/        un .md por pantalla              ← se edita
+img/mapa/         fragmentos del mapa (fF-cC.webp)
+audio/            audios
+plantilla.html    estructura de la página          ← se edita
+estilos.css       diseño                           ← se edita
+libro.js          navegación, audio, pantalla completa
+construir.mjs     arma index.html desde contenido/
+servir.mjs        servidor local con reconstrucción automática
+manifest.webmanifest  datos para instalarlo como app (nombre, ícono, horizontal)
+vendor/           marked (Markdown → HTML), solo para construir
+index.html        GENERADO: no editar a mano
+.github/workflows/deploy.yml  publicación automática en GitHub Pages
+AGENTS.md         instrucciones para agentes de código (Antigravity, Claude Code…)
+CLAUDE.md         remite a AGENTS.md
+```
+
+## Decisiones de diseño
+
+- **Las imágenes son un único mapa continuo** cortado en 50 fragmentos. Por eso se
+  muestran siempre en 16:9 y cubriendo la pantalla: en una compu se ve el fragmento
+  entero; en un celular vertical se ve su parte central, pero los bordes entre
+  fragmentos siguen empalmando al moverse.
+- **El texto es HTML real** en una ventana del tamaño de la pantalla del lector:
+  se adapta y se lee en el celular (no se achica como una imagen).
+- Oscurecido uniforme del 10 % (`--oscurecido` en `estilos.css`), sin degradé.
+  Los textos de la plantilla `tarjeta` van sobre un panel translúcido para que se
+  lean sobre los papeles blancos; se quita con `--panel: transparent`.
+- Las pantallas se ven sin scroll: si un texto no entra (por ejemplo, los créditos
+  en un celular apaisado), la tipografía se achica solo lo justo para que entre
+  (`ajustarTexto` en `libro.js`, mínimo 60 %). En pantallas grandes no se achica.
+- Se cargan solo la imagen actual y sus 4 vecinas; los audios recién al reproducirlos,
+  y se pausan al salir de la pantalla.
+- En celulares y tablets en vertical aparece un aviso animado para girar el
+  dispositivo; vuelve cada vez que se pone en vertical. Está en `plantilla.html` (`#girar`) y `estilos.css`.
+- Pantalla completa con el primer gesto. En celulares y tablets se vuelve a activar
+  con el próximo toque si se pierde (por ejemplo, al volver de otra app). En la compu
+  se pide una sola vez y se respeta si el lector sale con Esc. En iPhone no existe
+  esa función para la web: ahí aparece una sugerencia para **agregarlo a la
+  pantalla de inicio**, y abierto desde ese ícono ocupa toda la pantalla, como
+  una app (`manifest.webmanifest` e `img/iconos/`). En Android también se puede
+  instalar así, y queda fijo en horizontal.
+- Sin menú contextual.
 
 ---
 
@@ -145,7 +151,7 @@ Ezequiel Abregú, Pedro Antony, Federico Barabino, Mirna Barreiro, Alan Bray, Ma
 - **Vicerrectora:** Diana Piazza
 - **Secretario General:** Alejandro Ades
 - **Secretaria de Asuntos Académicos:** Yamila Volnovich
-- **Secretaria de Investigación y Posgrado:** María Valdez
+- **Secretaria de Investigación y Posgrado:** Daniela Perrotta
 - **Secretaria de Extensión Cultural y Bienestar Estudiantil:** Cecilia Tosoratti
 
 #### Departamento de Artes Dramáticas
@@ -158,13 +164,15 @@ Ezequiel Abregú, Pedro Antony, Federico Barabino, Mirna Barreiro, Alan Bray, Ma
 
 ---
 
-## 🌐 Despliegue
+---
 
-Este proyecto está preparado para desplegarse en múltiples plataformas:
+## 🌐 Publicación
 
-1. **GitHub Pages:** Despliegue automatizado con cada `push` a la rama `main` mediante GitHub Actions (`.github/workflows/deploy.yml`).
-2. **Netlify:** Compatible a través de `netlify.toml` (Publish dir: `dist`, redirecciones SPA integradas).
-3. **Vercel:** Compatible a través de `vercel.json` (Output dir: `dist`, reescrituras de rutas a `/index.html`).
+- **GitHub Pages:** con cada `push` a `main`, `.github/workflows/deploy.yml` arma
+  `index.html` y publica solo lo que necesita el navegador.
+- **Netlify** (`netlify.toml`) y **Vercel** (`vercel.json`): mismo procedimiento.
+
+La versión anterior, hecha con Slidev, queda en el historial de git (commit `c2a59c1`).
 
 ---
 
