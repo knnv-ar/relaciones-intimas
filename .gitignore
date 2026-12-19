@@ -1,10 +1,10 @@
 node_modules
 .DS_Store
-dist
+Thumbs.db
 *.local
-.vite-inspect
-.remote-assets
-components.d.ts
+
+# Carpeta temporal de publicación (la arman GitHub Actions, Netlify o Vercel)
+_sitio/
 
 # Respaldo local de los PNG originales (no se sube)
 _respaldo-png/
