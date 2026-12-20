@@ -264,27 +264,68 @@
   const revisarDesborde = (v) => v.classList.toggle('desborda', v.scrollHeight > v.clientHeight + 1)
 
   // ─── Que el texto entre sin scroll ────────────────────────
-  // Si el contenido de una pantalla no entra, se achica la tipografía solo lo
-  // justo (variable --escala, entre 1 y ESCALA_MINIMA). Si ni así entra, queda
-  // el scroll como último recurso.
+  // Si el contenido de una pantalla no entra, o quedaría debajo de la grilla de
+  // posición, se achica la tipografía solo lo justo (variable --escala, entre 1
+  // y ESCALA_MINIMA). Si ni así entra, queda el scroll como último recurso.
   const ESCALA_MINIMA = 0.6
   const entra = (v) => v.scrollHeight <= v.clientHeight + 1
+  // ¿Algún texto queda debajo de la grilla de posición? Se miden los renglones
+  // (no las cajas de los párrafos, que ocupan todo el ancho de la columna).
+  const MARGEN_GRILLA = 8
+  function tapaLaGrilla(v) {
+    const g = posicion.getBoundingClientRect()
+    if (!g.width) return false
+    const vr = v.getBoundingClientRect()
+    const rango = document.createRange()
+    for (const el of v.querySelectorAll('.contenido :is(p, li, h1, h2, h3, img, .ficha, .reproductor)')) {
+      let rects
+      if (el.matches('img, .ficha, .reproductor')) rects = [el.getBoundingClientRect()]
+      else { rango.selectNodeContents(el); rects = rango.getClientRects() }
+      for (const r of rects) {
+        if (!r.width || !r.height) continue
+        const x1 = r.left - vr.left, x2 = r.right - vr.left, y1 = r.top - vr.top, y2 = r.bottom - vr.top
+        if (x2 > g.left - MARGEN_GRILLA && x1 < g.right + MARGEN_GRILLA &&
+            y2 > g.top - MARGEN_GRILLA && y1 < g.bottom + MARGEN_GRILLA) return true
+      }
+    }
+    return false
+  }
+  const queda = (v) => entra(v) && !tapaLaGrilla(v)
+  // Busca la mayor escala (entre ESCALA_MINIMA y 1) con la que el texto queda
+  // bien. Devuelve null si ni con la mínima queda.
+  function mejorEscala(v, c) {
+    c.style.removeProperty('--escala')
+    if (queda(v)) return 1
+    let lo = ESCALA_MINIMA, hi = 1
+    c.style.setProperty('--escala', lo)
+    if (!queda(v)) return null
+    for (let i = 0; i < 7; i++) {                 // búsqueda binaria: ~1 % de precisión
+      const m = (lo + hi) / 2
+      c.style.setProperty('--escala', m)
+      if (queda(v)) lo = m; else hi = m
+    }
+    return lo
+  }
   function ajustarTexto(v) {
     const c = v.querySelector('.contenido')
     if (!c) return
-    c.style.removeProperty('--escala')
-    if (!entra(v)) {
-      let lo = ESCALA_MINIMA, hi = 1
-      c.style.setProperty('--escala', lo)
-      if (entra(v)) {
-        for (let i = 0; i < 7; i++) {             // búsqueda binaria: ~1 % de precisión
-          const m = (lo + hi) / 2
-          c.style.setProperty('--escala', m)
-          if (entra(v)) lo = m; else hi = m
-        }
-        c.style.setProperty('--escala', lo.toFixed(3))
+    c.style.removeProperty('--canal')
+    let escala = mejorEscala(v, c)
+    // En dos columnas, si hubo que achicar, se prueba también dejar libre a la
+    // derecha el ancho de la grilla de posición: a veces así entra más grande.
+    if (escala !== 1 && v.classList.contains('plantilla-columnas')) {
+      const g = posicion.getBoundingClientRect()
+      const canal = Math.round(innerWidth - g.left + MARGEN_GRILLA - parseFloat(getComputedStyle(c).paddingRight))
+      if (canal > 0) {
+        c.style.setProperty('--canal', canal + 'px')
+        const conCanal = mejorEscala(v, c)
+        if (conCanal !== null && (escala === null || conCanal > escala + 0.01)) escala = conCanal
+        else c.style.removeProperty('--canal')
       }
     }
+    if (escala === null) escala = ESCALA_MINIMA
+    if (escala === 1) c.style.removeProperty('--escala')
+    else c.style.setProperty('--escala', escala.toFixed(3))
     revisarDesborde(v)
   }
   const ajustarAlrededor = (f, c) => {
