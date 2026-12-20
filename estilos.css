@@ -168,6 +168,13 @@ html, body {
 
 /* ─── Plantilla: portada (centrada) ─────────────────────────── */
 .plantilla-portada .contenido { margin: auto 0; text-align: center; }
+/* Portada y columnas se centran en vertical con el mismo margen arriba y abajo.
+   La grilla de posición no reserva una franja: libro.js achica el texto si la tapara. */
+.plantilla-portada .contenido,
+.plantilla-columnas .contenido {
+  padding-top: calc(var(--pad-y) + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(var(--pad-y) + env(safe-area-inset-bottom, 0px));
+}
 .plantilla-portada h1 { font-size: calc(var(--escala, 1) * max(2.4rem, calc(6.1 * var(--u)))); }
 .plantilla-portada h2 { margin-bottom: 1.2em; }
 .plantilla-portada h3 { font-weight: 400; margin: 1.6em 0 0.6em; }
@@ -190,13 +197,16 @@ html, body {
   grid-template-columns: 1fr 1fr;
   gap: calc(2 * var(--u)) max(1.5rem, calc(2.5 * var(--u)));
   align-content: start;
-  padding-top: calc(var(--pad-y) * 0.7 + env(safe-area-inset-top, 0px));
+  margin: auto 0;
 }
 .plantilla-columnas .columna { min-width: 0; }
-/* La grilla de posición solo tapa la esquina inferior derecha: la reserva va
-   en la última columna, no en todo el ancho */
-.plantilla-columnas .contenido { padding-bottom: calc(var(--pad-y) + env(safe-area-inset-bottom, 0px)); }
-.plantilla-columnas .columna:last-child { padding-bottom: var(--reserva); }
+/* --canal: espacio libre a la derecha para la grilla de posición (lo pone libro.js si hace falta) */
+.plantilla-columnas .columna:last-child { padding-right: var(--canal, 0px); }
+/* Último elemento de cada columna sin margen inferior, para que el centrado sea exacto */
+.plantilla-columnas .columna > :last-child,
+.plantilla-columnas .columna > :last-child > :last-child,
+.plantilla-portada .contenido > :last-child,
+.indice li:last-child { margin-bottom: 0; }
 
 /* Créditos: bloque de texto chico */
 .creditos p,
@@ -356,8 +366,8 @@ html, body {
     --reserva: 4.25rem;              /* que la grilla de posición no tape el texto */
     --pad-y: 1rem;
   }
-  #posicion { gap: 4px; padding: 7px; right: calc(10px + env(safe-area-inset-right, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
-  #posicion button { width: 7px; height: 7px; }
+  #posicion { gap: 3px; padding: 6px; border-radius: 8px; right: calc(8px + env(safe-area-inset-right, 0px)); bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+  #posicion button { width: 6px; height: 6px; }
 }
 @media (max-width: 760px) and (orientation: portrait) {
   .plantilla-columnas .contenido { grid-template-columns: 1fr; }

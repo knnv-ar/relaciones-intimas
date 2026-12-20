@@ -59,9 +59,12 @@ Se puede usar HTML (p. ej. la ficha catalográfica `.ficha` en `f1-c2.md`).
 - **Las imágenes forman un mapa continuo** (19200×5400 cortado en 50). Se muestran siempre
   en 16:9 cubriendo la pantalla para que los bordes entre fragmentos empalmen.
 - **Oscurecido uniforme del 10 %** (`filter: brightness(.9)`, `--oscurecido`). **Sin degradés.**
-- **Ninguna pantalla con scroll.** Si el texto no entra, `ajustarTexto()` baja `--escala`
-  solo lo justo (mínimo 0.6). Toda tipografía dentro de `.contenido` debe multiplicarse por
-  `var(--escala, 1)`. Preferir reacomodar el contenido antes que achicar la letra.
+- **Ninguna pantalla con scroll.** Si el texto no entra o quedaría debajo de la grilla de
+  posición, `ajustarTexto()` baja `--escala` solo lo justo (mínimo 0.6); en `columnas` prueba
+  antes dejar un canal libre a la derecha (`--canal`). Toda tipografía dentro de `.contenido`
+  debe multiplicarse por `var(--escala, 1)`. Preferir reacomodar el contenido antes que achicar.
+- **Portada y columnas centradas en vertical**, con el mismo margen arriba y abajo (sin franja
+  reservada abajo para la grilla de posición).
 - **No hay modo vertical en celulares y tablets:** se muestra el aviso `#girar` (SVG animado)
   cada vez que el dispositivo está en vertical, **sin botón para seguir en vertical**.
   Respeta `prefers-reduced-motion`. En una ventana angosta de compu no aparece.
